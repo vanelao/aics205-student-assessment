@@ -1,0 +1,49 @@
+sample_id,category,split,snippet,label
+TR-01,auth,train,if token not in allowed_tokens: return forbidden(),1
+TR-02,auth,train,"return accounts[request.args[""id""]]",1
+TR-03,auth,train,return private_reports[case_id] # no owner check,1
+TR-04,auth,train,if requester != owner: return deny(),0
+TR-05,auth,train,if user.can_access(case_id): return reports[case_id],0
+TR-06,auth,train,"require_permission(user, ""read_case"")",0
+TR-07,input,train,"total = int(request.args[""units""]) * 5 # no range check",1
+TR-08,input,train,"quantity = int(query[""qty""]); save(quantity)",1
+TR-09,input,train,return price * requested_units # negative accepted,1
+TR-10,input,train,if not 1 <= units <= 50: return invalid(),0
+TR-11,input,train,"units = require_int_in_range(raw, 1, 50)",0
+TR-12,input,train,if len(name)>64: raise ValidationError(),0
+TR-13,sql,train,"query = ""SELECT * FROM users WHERE name="" + name",1
+TR-14,sql,train,"cursor.execute(f""SELECT * FROM users WHERE id={user_id}"")",1
+TR-15,sql,train,"sql = ""UPDATE reports SET name="" + supplied_name",1
+TR-16,sql,train,"cursor.execute(""SELECT * FROM users WHERE id=?"", (user_id,))",0
+TR-17,sql,train,"db.execute(""UPDATE cases SET value=? WHERE id=?"",(value,case_id))",0
+TR-18,sql,train,"query = db.prepare(""SELECT * FROM reports WHERE id=?"")",0
+TR-19,exec,train,eval(user_supplied_expression),1
+TR-20,exec,train,"subprocess.run(untrusted_input, shell=True)",1
+TR-21,exec,train,exec(payload_from_request),1
+TR-22,exec,train,return ast.literal_eval(literal_expression),0
+TR-23,exec,train,"subprocess.run([""/usr/bin/true""], shell=False)",0
+TR-24,exec,train,allowed = json.loads(untrusted_json),0
+TR-25,deserial,train,pickle.loads(user_upload),1
+TR-26,deserial,train,"yaml.load(config, Loader=yaml.Loader)",1
+TR-27,deserial,train,return pickle.load(external_file),1
+TR-28,deserial,train,return json.loads(config_text),0
+TR-29,deserial,train,return yaml.safe_load(config_text),0
+TR-30,deserial,train,schema.validate(document),0
+TR-31,logging,train,"logger.info(""token=%s"", api_key)",1
+TR-32,logging,train,"print(""password"", user_password)",1
+TR-33,logging,train,"logger.exception(""request content %s"", secret_payload)",1
+TR-34,logging,train,"logger.info(""request received"")",0
+TR-35,logging,train,"logger.info(""token=[REDACTED]"")",0
+TR-36,logging,train,"audit(event=""login"", outcome=""denied"")",0
+TE-01,auth,test,if account_id in owned_accounts: return allowed(),0
+TE-02,auth,test,return org_private_records[record],1
+TE-03,input,test,if not (1 <= count <= 50): raise BadRequest(),0
+TE-04,input,test,total = qty * 12 # no lower bound,1
+TE-05,sql,test,"cursor.execute(""SELECT title FROM docs WHERE id=?"",(doc_id,))",0
+TE-06,sql,test,"statement = ""DELETE FROM t WHERE id="" + req_id",1
+TE-07,exec,test,"subprocess.run([""echo"", message], shell=False)",0
+TE-08,exec,test,eval(data_from_client),1
+TE-09,deserial,test,yaml.safe_load(document),0
+TE-10,deserial,test,pickle.loads(unverified_bytes),1
+TE-11,logging,test,"logger.info(""request accepted"")",0
+TE-12,logging,test,"logger.debug(""api secret="" + secret)",1

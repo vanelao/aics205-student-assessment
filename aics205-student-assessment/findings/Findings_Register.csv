@@ -1,0 +1,3 @@
+Finding_ID,Description,Source,Verification_Result,CWE_Reference,Impact,Likelihood,Confidence,Remediation,Retest_Status,Owner
+F-01,Missing access check in fictional case service,Manual/API review,"Confirmed: HTTP 200 with viewer token and with no token",CWE-862,High,High,High,"Enforce server-side permission check for each record",Passed (28 Dec 2026),Service developer
+F-02,Insufficient numeric bounds validation,Manual/API review,"Confirmed: -3, -2, 0, 51 and 999 accepted",CWE-20,Medium,High,High,"Validate range 1-50 on the server",Passed (28 Dec 2026),Service developer

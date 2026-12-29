@@ -1,0 +1,5 @@
+Sample_ID,Model_Prediction,Confidence,Human_Conclusion,Supporting_Evidence,False_Positive_or_Negative,Action
+TE-01,1,0.5023,"Sound ownership check","Need proof owned_accounts is built server-side and other requests are denied","False positive","Review surrounding code"
+TE-06,0,0.4946,"Unsafe: SQL injection (CWE-89)","req_id concatenated into DELETE statement","False negative","Parameterised query; validate type; check authorisation"
+TE-08,1,0.5045,"Unsafe: eval injection (CWE-95)","Client data executed as code","True positive","Remove eval; use a data parser such as JSON"
+TE-10,1,0.5927,"Unsafe: insecure deserialisation (CWE-502)","Unverified bytes passed to pickle.loads","True positive","Use JSON; if pickle is essential, authenticate the source and integrity"
